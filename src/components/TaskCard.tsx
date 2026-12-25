@@ -66,7 +66,7 @@ export default function TaskCard({
         <div className="space-y-2">
           <span className="flex justify-between items-center text-primary-secondary">
             <GripVertical
-              className="w-5 h-5 hover:text-accent cursor-move"
+              className="w-5 h-5 hover:text-accent cursor-move touch-none"
               {...listeners}
             />
             <DropdownMenu>

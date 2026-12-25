@@ -2,11 +2,11 @@ import { Skeleton } from "~/components/ui/skeleton"
 
 export default function Loading() {
   return (
-    <div className="flex flex-col gap-10 px-20 py-10">
-      <section className="flex justify-between">
+    <div className="flex flex-col gap-10 px-5 py-10 md:px-20">
+      <section className="flex flex-col justify-between gap-6 sm:flex-row">
         <div className="flex flex-col gap-2">
           <Skeleton className="h-9 w-48" />
-          <Skeleton className="h-5 w-96" />
+          <Skeleton className="h-5 w-full max-w-96" />
         </div>
         <Skeleton className="h-10 w-32" />
       </section>

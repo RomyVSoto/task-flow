@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 
 import CreateTaskModal from "~/components/modals/CreateTaskModal";
@@ -54,7 +54,7 @@ function DroppableColumn({
       </div>
       <div
         ref={setNodeRef}
-        className={`bg-column min-h-80 rounded-md transition-colors ${isOver ? "ring-2 ring-accent" : ""}`}
+        className={`bg-column min-h-32 md:min-h-80 rounded-md transition-colors ${isOver ? "ring-2 ring-accent" : ""}`}
       >
         <div className="p-3 flex flex-col gap-3">
           <SortableContext
@@ -77,8 +77,12 @@ export default function BoardClient({ board, tasks: initialTasks }: Props) {
   const [activeTask, setActiveTask] = useState<RouterOutputs["task"]["getByBoard"][number] | null>(null);
   const router = useRouter();
 
+  // router.refresh() sends new props, but useState only reads them once.
+  useEffect(() => setTasks(initialTasks), [initialTasks]);
+
   const { mutate: updateOrder } = api.task.updateOrder.useMutation({
     onSuccess: () => router.refresh(),
+    onError: () => setTasks(initialTasks),
   });
 
   function handleDragStart(event: DragStartEvent) {
@@ -92,27 +96,37 @@ export default function BoardClient({ board, tasks: initialTasks }: Props) {
     if (!over) return;
 
     const taskId = active.id as string;
-    const newColumnId = over.id as string;
+    const task = tasks.find((t) => t.id === taskId);
+    // A card can be dropped on a column or on another card inside it.
+    const newColumnId =
+      board.columns.find((c) => c.id === over.id)?.id ??
+      tasks.find((t) => t.id === over.id)?.columnId;
+    if (!task || !newColumnId || newColumnId === task.columnId) return;
 
-    setTasks((prev) =>
-      prev.map((task) =>
-        task.id === taskId ? { ...task, columnId: newColumnId } : task,
-      ),
-    );
+    const order =
+      Math.max(
+        -1,
+        ...tasks.filter((t) => t.columnId === newColumnId).map((t) => t.order),
+      ) + 1;
 
-    updateOrder({ id: taskId, columnId: newColumnId, order: 0 });
+    setTasks((prev) => [
+      ...prev.filter((t) => t.id !== taskId),
+      { ...task, columnId: newColumnId, order },
+    ]);
+
+    updateOrder({ id: taskId, columnId: newColumnId, order });
   }
 
   return (
     <DndContext onDragEnd={handleDragEnd} onDragStart={handleDragStart}>
-      <div className="p-10 flex justify-center gap-14">
+      <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 p-5 md:grid-cols-3 md:gap-6 md:p-10 lg:gap-14">
         {board.columns.map((column) => {
           const columnTasks = tasks.filter(
             (task) => task.columnId === column.id,
           );
 
           return (
-            <div key={column.id} className="w-1/4">
+            <div key={column.id} className="min-w-0">
               <DroppableColumn
                 column={column}
                 tasks={columnTasks}

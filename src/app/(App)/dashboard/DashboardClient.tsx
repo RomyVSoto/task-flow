@@ -48,8 +48,8 @@ export default function DashboardClient({ boards }: Props) {
   });
 
   return (
-    <div className="flex flex-col gap-10 px-20 py-10">
-      <section className="flex justify-between">
+    <div className="flex flex-col gap-10 px-5 py-10 md:px-20">
+      <section className="flex flex-col justify-between gap-6 sm:flex-row">
         <div className="flex flex-col gap-2">
           <h1 className="font-rubik font-bold text-3xl">My Boards</h1>
           <p className="font-inter font-normal text-md text-primary-secondary">
@@ -58,7 +58,7 @@ export default function DashboardClient({ boards }: Props) {
         </div>
         <Button
           onClick={() => setIsCreateBoardModalOpen(true)}
-          className="font-inter font-medium bg-accent text-white hover:bg-accent-hover px-4 py-5 cursor-pointer self-end"
+          className="font-inter font-medium bg-accent text-white hover:bg-accent-hover px-4 py-5 cursor-pointer self-start sm:self-end"
         >
           <Plus />
           New board

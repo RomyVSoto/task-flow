@@ -37,7 +37,7 @@ export default function Header() {
       : (nameParts[0]?.[0] ?? "");
 
   return (
-    <header className="bg-background flex items-center justify-between py-4 px-6 shadow-sm">
+    <header className="bg-background flex items-center justify-between gap-4 py-4 px-5 md:px-6 shadow-sm">
       <Link
         href="/"
         className="font-rubik font-bold text-2xl text-accent hover:text-accent-hover transition-all tracking-tight"
@@ -45,14 +45,14 @@ export default function Header() {
         TaskFlow
       </Link>
       {boardPath && (
-        <div className="flex items-center gap-2">
+        <div className="flex min-w-0 items-center gap-2">
           <Link
             href="/"
             className="hover:scale-120 transition-all cursor-pointer"
           >
             <ArrowLeft className="scale-90" />
           </Link>
-          <span className="font-inter font-semibold text-lg text-accent tracking-tight">
+          <span className="truncate font-inter font-semibold text-lg text-accent tracking-tight">
             {boardName}
           </span>
         </div>
@@ -61,11 +61,11 @@ export default function Header() {
         {isLoading ? (
           <Skeleton className="h-4 w-24" />
         ) : (
-          <span className="font-inter font-base text-sm tracking-tight">
+          <span className="hidden sm:inline font-inter font-base text-sm tracking-tight">
             {userName}
           </span>
         )}
-        <Separator orientation="vertical" className="h-8" />
+        <Separator orientation="vertical" className="hidden h-8 sm:block" />
         <span className="flex items-center gap-3">
           <DropdownMenu>
             <DropdownMenuTrigger>

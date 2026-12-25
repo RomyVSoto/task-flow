@@ -2,9 +2,9 @@ import { Skeleton } from "~/components/ui/skeleton"
 
 export default function BoardLoading() {
   return (
-    <div className="p-10 flex justify-center gap-14">
+    <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 p-5 md:grid-cols-3 md:gap-6 md:p-10 lg:gap-14">
       {Array.from({ length: 3 }).map((_, i) => (
-        <section key={i} className="w-full max-w-xs space-y-4">
+        <section key={i} className="w-full space-y-4">
           <div className="flex justify-between items-center">
             <div className="flex gap-2 items-center">
               <Skeleton className="h-5 w-24" />
@@ -13,7 +13,7 @@ export default function BoardLoading() {
             <Skeleton className="h-5 w-5 rounded-full" />
           </div>
 
-          <div className="bg-column min-h-80 rounded-md p-3 flex flex-col gap-3">
+          <div className="bg-column min-h-32 md:min-h-80 rounded-md p-3 flex flex-col gap-3">
             {Array.from({ length: 3 }).map((_, j) => (
               <div key={j} className="bg-card flex flex-col gap-6 p-4 rounded-md">
                 <div className="space-y-2">
