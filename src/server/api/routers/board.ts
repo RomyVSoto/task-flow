@@ -51,6 +51,8 @@ export const boardRouter = createTRPCRouter({
   delete: protectedProcedure
     .input(z.object({ id: z.string() }))
     .mutation(async ({ ctx, input }) => {
-      return ctx.db.board.delete({ where: { id: input.id } });
+      return ctx.db.board.delete({
+        where: { id: input.id, userId: ctx.session.user.id },
+      });
     }),
 });
